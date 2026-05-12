@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}search{% if query %}: {{ query }}{% endif %}{% endblock %}
+
+{% block content %}
+<section class="search-page">
+    <div class="search-page-header">
+        <h1 class="search-page-title">search</h1>
+        <form action="{{ url_for('search') }}" method="GET" class="search-page-form">
+            <input type="text" name="q" value="{{ query }}" placeholder="search designboom..." class="search-page-input" autocomplete="off">
+            <button type="submit" class="search-page-submit">search</button>
+        </form>
+    </div>
+
+    {% if query %}
+    <div class="search-results-info">
+        <p>{{ results|length }} result{% if results|length != 1 %}s{% endif %} for "<strong>{{ query }}</strong>"</p>
+    </div>
+
+    {% if results %}
+    <div class="articles-grid">
+        {% for article in results %}
+        <article class="article-card">
+            <a href="{{ url_for('article_detail', category=article['category'], slug=article['slug']) }}">
+                <div class="card-image">
+                    <img src="{{ article['image_url'] }}" alt="{{ article['title'] }}" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <span class="card-category">{{ article['category'] }}</span>
+                    <h3 class="card-title">{{ article['title'] }}</h3>
+                    <p class="card-excerpt">{{ article['excerpt'] }}</p>
+                    <div class="card-meta">
+                        <span class="card-connections">connections: +{{ article['connections'] }}</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-results">
+        <p>no results found for "{{ query }}". try a different search term.</p>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="search-empty">
+        <p>enter a search term to find articles.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

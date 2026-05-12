@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}architecture, design & art magazine{% endblock %}
+
+{% block content %}
+<!-- Hero Slider -->
+<section class="hero-slider" id="heroSlider">
+    {% for article in featured %}
+    <div class="hero-slide {% if loop.first %}active{% endif %}" data-slide="{{ loop.index0 }}">
+        <a href="{{ url_for('article_detail', category=article['category'], slug=article['slug']) }}" class="slide-link">
+            <div class="slide-image" style="background-image: url('{{ article['image_url'] }}')"></div>
+            <div class="slide-content">
+                <h2 class="slide-title">{{ article['title'] }}</h2>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+    <div class="slider-counter">
+        <span class="current-slide">1</span>/<span class="total-slides">{{ featured|length }}</span>
+    </div>
+    <div class="slider-nav">
+        <button class="slider-prev" aria-label="Previous slide">&larr;</button>
+        <button class="slider-next" aria-label="Next slide">&rarr;</button>
+    </div>
+</section>
+
+<!-- Editor's Picks -->
+{% if editors_picks %}
+<section class="editors-picks">
+    <div class="section-header">
+        <span class="section-label">EDITOR'S</span>
+        <h2 class="section-title">letter</h2>
+    </div>
+    <div class="picks-grid">
+        {% for article in editors_picks %}
+        <article class="pick-card">
+            <a href="{{ url_for('article_detail', category=article['category'], slug=article['slug']) }}">
+                <div class="pick-image">
+                    <img src="{{ article['image_url'] }}" alt="{{ article['title'] }}" loading="lazy">
+                </div>
+                <div class="pick-info">
+                    <span class="pick-category">{{ article['category'] }}</span>
+                    <h3 class="pick-title">{{ article['title'] }}</h3>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Latest Articles -->
+<section class="latest-articles">
+    <div class="section-header">
+        <h2 class="section-title section-title-large">NEWS</h2>
+    </div>
+    <div class="articles-grid">
+        {% for article in latest %}
+        <article class="article-card">
+            <a href="{{ url_for('article_detail', category=article['category'], slug=article['slug']) }}">
+                <div class="card-image">
+                    <img src="{{ article['image_url'] }}" alt="{{ article['title'] }}" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <span class="card-category">{{ article['category'] }}</span>
+                    <h3 class="card-title">{{ article['title'] }}</h3>
+                    <div class="card-meta">
+                        <span class="card-connections">connections: +{{ article['connections'] }}</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Categories Overview -->
+<section class="categories-overview">
+    <div class="section-header">
+        <h2 class="section-title">explore</h2>
+    </div>
+    <div class="categories-grid">
+        {% for cat in nav_categories %}
+        <a href="{{ url_for('category_or_page', slug=cat['slug']) }}" class="category-card">
+            <h3>{{ cat['name'] }}</h3>
+            <p>{{ cat['description'] }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

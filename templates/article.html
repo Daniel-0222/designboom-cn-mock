@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article['title'] }}{% endblock %}
+
+{% block content %}
+<article class="article-detail">
+    <!-- Article Header -->
+    <header class="article-header">
+        <div class="article-meta-top">
+            <a href="{{ url_for('category_or_page', slug=article['category']) }}" class="article-category">{{ article['category'] }}</a>
+        </div>
+        <h1 class="article-title">{{ article['title'] }}</h1>
+        <div class="article-meta">
+            <span class="article-author">by {{ article['author'] }}</span>
+            <span class="article-date">{{ article['created_at'][:10] }}</span>
+            <span class="article-connections">connections: +{{ article['connections'] }}</span>
+        </div>
+    </header>
+
+    <!-- Featured Image -->
+    <div class="article-featured-image">
+        <img src="{{ article['image_url'] }}" alt="{{ article['title'] }}">
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-content">
+        {{ article['content'] | safe }}
+    </div>
+
+    <!-- Article Footer -->
+    <footer class="article-footer">
+        <div class="article-tags">
+            <span class="tag">{{ article['category'] }}</span>
+        </div>
+        <div class="article-share">
+            <span class="share-label">share:</span>
+            <a href="#" class="share-link">twitter</a>
+            <a href="#" class="share-link">facebook</a>
+            <a href="#" class="share-link">pinterest</a>
+        </div>
+    </footer>
+</article>
+
+<!-- Related Articles -->
+{% if related %}
+<section class="related-articles">
+    <div class="section-header">
+        <h2 class="section-title">related stories</h2>
+    </div>
+    <div class="articles-grid related-grid">
+        {% for rel in related %}
+        <article class="article-card">
+            <a href="{{ url_for('article_detail', category=rel['category'], slug=rel['slug']) }}">
+                <div class="card-image">
+                    <img src="{{ rel['image_url'] }}" alt="{{ rel['title'] }}" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <span class="card-category">{{ rel['category'] }}</span>
+                    <h3 class="card-title">{{ rel['title'] }}</h3>
+                    <div class="card-meta">
+                        <span class="card-connections">connections: +{{ rel['connections'] }}</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
